@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>datsee | Sistem Operasional</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="banner" hidden>Mode lokal: data hanya tersimpan di browser ini. Isi js/config.js untuk memakai database bersama.</div>
+<div id="login" hidden>
+  <form class="card" id="lf">
+    <img src="assets/logo-full.png" alt="datsee - See Beyond Data">
+    <label>Email<input id="em" type="email" autocomplete="username" required></label>
+    <label>Kata sandi<input id="pw" type="password" autocomplete="current-password" required></label>
+    <p id="le"></p>
+    <button class="pri">Masuk</button>
+    <p class="hint">Akses hanya untuk tim datsee (undangan).</p>
+  </form>
+</div>
+<div id="mfa" hidden>
+  <form class="card" id="mf">
+    <img src="assets/logo-full.png" alt="datsee" style="width:140px">
+    <b id="mt" style="font-size:16px"></b>
+    <p class="hint" id="mh" style="margin:0"></p>
+    <img id="mq" alt="Kode QR untuk aplikasi authenticator" hidden style="width:200px;background:#fff">
+    <p class="hint" id="ms" hidden style="word-break:break-all;margin:0"></p>
+    <label>Kode 6 digit<input id="mc" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+    <p id="mm" style="color:#b42318;margin:0;font-size:13px"></p>
+    <button class="pri">Verifikasi</button>
+    <button type="button" id="mo">Keluar</button>
+  </form>
+</div>
+<div id="app" hidden>
+  <aside>
+    <img class="logo" src="assets/logo-wordmark.png" alt="datsee">
+    <p class="tag">SEE BEYOND DATA</p>
+    <nav id="nav"></nav>
+    <div class="me"><span id="who"></span><br><button id="out" hidden style="margin-top:6px;padding:4px 10px">Keluar</button></div>
+  </aside>
+  <main id="view"></main>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
