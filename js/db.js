@@ -77,9 +77,10 @@ export async function mfaVerify(factorId, code) {
   if (e1) throw e1;
   const { error } = await sb.auth.mfa.verify({ factorId, challengeId: ch.id, code });
   if (error) throw error;
+}
+
 export async function updatePassword(password) {
   const { data, error } = await sb.auth.updateUser({ password });
   if (error) throw error;
   return data;
-}
 }
