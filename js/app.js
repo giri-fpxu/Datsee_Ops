@@ -7,6 +7,7 @@ import { render as rencana, lewat } from './rencana.js';
 import { render as notulen } from './notulen.js';
 import { render as tim } from './tim.js';
 import { render as arsip } from './docs.js';
+import { initPasswordModal } from './password.js';
 
 window.dtsDB = db; // dipakai editor dokumen (iframe, origin sama)
 const card = (l, v, n = '') => `<div class="card"><span>${l}</span><b>${v}</b>${n ? `<span>${n}</span>` : ''}</div>`;
@@ -77,6 +78,9 @@ async function boot() {
   $('#who').textContent = s.email;
   $('#out').hidden = db.isLocal();
   $('#out').onclick = db.signOut;
+  $('#chg').hidden = db.isLocal();
+  const openPw = initPasswordModal(s.email);
+  if (sessionStorage.getItem('dtsRecovery')) { sessionStorage.removeItem('dtsRecovery'); openPw(); }
   $('#banner').hidden = !db.isLocal();
   addEventListener('hashchange', route);
   route();
