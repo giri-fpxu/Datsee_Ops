@@ -6,6 +6,8 @@ export async function init() {
   if (!CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey) return;
   const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
   sb = createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+    // Link pemulihan dari email: tandai agar modal Ganti Password dibuka setelah verifikasi MFA selesai.
+  sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') sessionStorage.setItem('dtsRecovery', '1'); });
 }
 
 const rd = t => { try { return JSON.parse(localStorage.getItem('dts:' + t) || '[]'); } catch (_) { return []; } };
@@ -75,4 +77,9 @@ export async function mfaVerify(factorId, code) {
   if (e1) throw e1;
   const { error } = await sb.auth.mfa.verify({ factorId, challengeId: ch.id, code });
   if (error) throw error;
+export async function updatePassword(password) {
+  const { data, error } = await sb.auth.updateUser({ password });
+  if (error) throw error;
+  return data;
+}
 }

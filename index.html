@@ -37,9 +37,25 @@
     <img class="logo" src="assets/logo-wordmark.png" alt="datsee">
     <p class="tag">SEE BEYOND DATA</p>
     <nav id="nav"></nav>
-    <div class="me"><span id="who"></span><br><button id="out" hidden style="margin-top:6px;padding:4px 10px">Keluar</button></div>
+   <div class="me"><span id="who"></span>
+  <button id="chg" class="sb" hidden>Ganti Password</button>
+  <button id="out" class="sb" hidden>Keluar</button></div>
   </aside>
   <main id="view"></main>
+</div>
+<div id="pwm" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="pwt">
+  <form class="card" id="pwf">
+    <b id="pwt" style="font-size:16px">Ganti Password Akun</b>
+    <label>Email akun<input id="pwe" readonly></label>
+    <label>Password baru
+      <span class="pw"><input id="pw1" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="pw1" aria-label="Tampilkan password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+    </label>
+    <label>Konfirmasi password baru
+      <span class="pw"><input id="pw2" type="password" autocomplete="new-password"><button type="button" class="eye" data-eye="pw2" aria-label="Tampilkan password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span>
+    </label>
+    <p id="pwmsg" role="alert"></p>
+    <div class="mrow"><button type="button" id="pwx">Batal</button><button class="pri" id="pws">Simpan Password</button></div>
+  </form>
 </div>
 <script type="module" src="js/app.js"></script>
 </body>
